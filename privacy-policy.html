@@ -14,13 +14,14 @@
       line-height: 1.65;
     }
     main {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 40px 20px 64px;
     }
     h1 { color: #E5B869; font-size: 28px; margin-bottom: 4px; }
     h2 { color: #F8FAFC; font-size: 19px; margin-top: 28px; border-bottom: 1px solid #1E293B; padding-bottom: 6px; }
     p, li { color: #CBD5E1; font-size: 15px; }
+    a { color: #60A5FA; }
     .meta { color: #94A3B8; font-size: 13px; margin-bottom: 28px; }
     .card {
       background: #131722;
@@ -29,36 +30,49 @@
       padding: 20px 24px;
       margin-bottom: 24px;
     }
-    hr { border: none; border-top: 1px solid #1E293B; margin: 40px 0; }
+    hr { border: none; border-top: 1px solid #1E293B; margin: 44px 0; }
   </style>
 </head>
 <body>
   <main>
     <h1>MHQuest — Politique de confidentialité</h1>
-    <p class="meta">Dernière mise à jour : 18 décembre 2026</p>
+    <p class="meta">Dernière mise à jour : 22 décembre 2026</p>
 
     <div class="card">
-      <p><strong>En résumé :</strong> MHQuest ne collecte, ne vend et ne partage aucune donnée personnelle. Votre collection, vos voyages, vos trophées et vos notes sont stockés uniquement localement sur votre appareil.</p>
+      <p><strong>En résumé :</strong> MHQuest est 100 % utilisable hors ligne sans compte. La connexion Google est entièrement facultative et sert uniquement à synchroniser votre collection, ajouter des amis, échanger des doubles entre passionnés et contribuer aux signalements de disponibilité. <strong>Zéro publicité, zéro pistage, zéro revente de données.</strong></p>
     </div>
 
-    <h2>1. Données stockées localement</h2>
-    <p>Toutes les données de votre collection (cartes possédées, wishlist, voyages planifiés, notes personnelles et préférences) sont enregistrées dans une base SQLite locale sur votre téléphone. Aucun compte n'est requis.</p>
+    <h2>1. Mode local sans compte (par défaut)</h2>
+    <p>Sans connexion, toutes vos données (collection, wishlist, doublons, voyages, notes personnelles, photos et préférences) sont enregistrées exclusivement dans une base SQLite locale sur votre appareil. Aucune donnée personnelle n’est transmise à nos serveurs.</p>
 
-    <h2>2. Permissions utilisées</h2>
+    <h2>2. Compte cloud optionnel (Connexion Google)</h2>
+    <p>Si vous choisissez de vous connecter avec Google, les données suivantes sont hébergées sur notre infrastructure cloud (Convex) située dans l’<strong>Union Européenne (eu-west-1, Irlande)</strong>, dans le respect du RGPD :</p>
     <ul>
-      <li><strong>Localisation (GPS) — optionnelle :</strong> utilisée uniquement sur votre appareil pour afficher votre position sur la carte, trier les Manhole Cards par distance et calculer les trajets. Votre position n'est jamais envoyée à nos serveurs.</li>
-      <li><strong>Caméra — optionnelle :</strong> utilisée uniquement sur votre appareil par le scanner de cartes (reconnaissance de texte hors-ligne Google ML Kit). Aucune image de caméra n'est envoyée sur Internet.</li>
-      <li><strong>Accès Internet :</strong> utilisé uniquement pour charger les tuiles de carte (OpenFreeMap), les illustrations et les mises à jour automatiques de disponibilité des cartes (fichiers statiques publics).</li>
+      <li><strong>Identité de compte :</strong> identifiant Google technique, adresse e-mail, photo de profil (avatar Google), pseudo choisi et code ami unique (<code>MHQ-XXXX</code>).</li>
+      <li><strong>Profil d’échange optionnel (désactivé par défaut) :</strong> pays, ville et visibilité dans l’onglet Échanges (opt-in explicite <em>« Ouvert aux échanges »</em>). Les cartes Manhole étant gratuites et communautaires, aucune transaction commerciale n’est effectuée dans l’application.</li>
+      <li><strong>Collection &amp; voyages synchronisés :</strong> statut des cartes (collectée, wishlist, doubles), dates d’obtention, notes personnelles et voyages planifiés.</li>
+      <li><strong>Interactions communautaires :</strong> relations d’amitié, propositions d’échange, messages du mini-chat d’échange, blocages/signalements de sécurité et retours communautaires de disponibilité (avec statut, note optionnelle et confirmations).</li>
+      <li><strong>Notifications push (optionnelles) :</strong> jeton technique Expo Push, langue et identifiants des cartes en wishlist afin d’envoyer les alertes demandées.</li>
     </ul>
 
-    <h2>3. Publicité et suivi</h2>
-    <p>MHQuest ne contient aucune publicité et n'intègre aucun SDK de suivi publicitaire ou d'analyse comportementale.</p>
+    <h2>3. Permissions de l’appareil</h2>
+    <ul>
+      <li><strong>Localisation (GPS) — premier plan et arrière-plan (optionnelles) :</strong> utilisées exclusivement <strong>en local sur votre appareil</strong> pour afficher votre position sur la carte, trier les cartes par distance et faire fonctionner le <em>Radar de proximité hors-ligne</em> (alertes lorsqu’une carte souhaitée est proche au Japon). <strong>Vos coordonnées GPS ne sont jamais envoyées ni stockées sur nos serveurs.</strong></li>
+      <li><strong>Caméra — optionnelle :</strong> utilisée exclusivement en local sur votre appareil par le scanner de cartes (reconnaissance de texte hors-ligne Google ML Kit) ou pour prendre vos photos personnelles. Aucune image n’est envoyée sur Internet.</li>
+      <li><strong>Notifications — optionnelles :</strong> alertes de proximité, changements de stock Wishlist et nouvelles cartes publiées.</li>
+      <li><strong>Accès Internet :</strong> chargement des tuiles de carte (OpenFreeMap), des illustrations publiques, des mises à jour du catalogue et synchronisation cloud si vous êtes connecté.</li>
+    </ul>
 
-    <h2>4. Achats intégrés (Pourboires)</h2>
-    <p>Les pourboires facultatifs (« Soutenir MHQuest ») sont traités exclusivement par Google Play Billing. MHQuest n'a jamais accès à vos informations bancaires.</p>
+    <h2>4. Publicité, suivi et sous-traitants</h2>
+    <p>MHQuest ne contient aucune publicité, aucun traceur publicitaire et aucun outil d’analyse comportementale. Seuls les services techniques strictement nécessaires sont utilisés : <strong>Google Sign-In</strong> (authentification optionnelle), <strong>Convex</strong> (base de données sécurisée hébergée en Irlande, UE), <strong>Expo Push / Firebase Cloud Messaging</strong> (acheminement des alertes push) et <strong>OpenFreeMap</strong> (fonds de carte).</p>
 
-    <h2>5. Suppression des données</h2>
-    <p>Désinstaller l'application ou effacer ses données dans les paramètres Android supprime définitivement toutes vos données locales.</p>
+    <h2>5. Conservation, droits RGPD et suppression du compte</h2>
+    <p>Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, de portabilité (export JSON intégré dans les Paramètres) et d’effacement de vos données.</p>
+    <ul>
+      <li><strong>Suppression directe dans l’application :</strong> ouvrez <em>Paramètres → Supprimer mon compte cloud</em>. Cela efface immédiatement et définitivement votre profil, votre collection synchronisée, vos voyages cloud, vos relations d’amitié, vos propositions d’échange et vos messages. Les signalements de stock factuels sont anonymisés.</li>
+      <li><strong>Données locales :</strong> désinstaller l’application ou effacer ses données dans les réglages Android supprime définitivement toutes vos données locales.</li>
+      <li><strong>Contact :</strong> pour toute question relative à vos données ou à l’exercice de vos droits, écrivez à <a href="mailto:mhquest.app@gmail.com">mhquest.app@gmail.com</a>.</li>
+    </ul>
 
     <h2>6. Mention légale</h2>
     <p>MHQuest est une application indépendante créée par des passionnés, non affiliée à GKP (Gesuido Koho Platform), aux municipalités japonaises ni à The Pokémon Company.</p>
@@ -66,30 +80,43 @@
     <hr />
 
     <h1>MHQuest — Privacy Policy (English)</h1>
-    <p class="meta">Last updated: December 18, 2026</p>
+    <p class="meta">Last updated: December 22, 2026</p>
 
     <div class="card">
-      <p><strong>Summary:</strong> MHQuest does not collect, sell, or share any personal data. Your collection, trips, trophies, and notes are stored strictly locally on your device.</p>
+      <p><strong>Summary:</strong> MHQuest works 100% offline with no account required. Google Sign-In is strictly optional and used only for cloud sync, friends, enthusiast card swaps, and community stock reports. <strong>Zero ads, zero tracking, zero data selling.</strong></p>
     </div>
 
-    <h2>1. Local Storage</h2>
-    <p>All user data (collected cards, wishlist, trips, personal notes, preferences) is stored in a local SQLite database on your device. No account or sign-in is required.</p>
+    <h2>1. Local-Only Mode (Default)</h2>
+    <p>Without signing in, all your data (collected cards, wishlist, duplicates, trips, personal notes, photos, and preferences) is stored exclusively in a local SQLite database on your device. No personal data is transmitted to our servers.</p>
 
-    <h2>2. Permissions</h2>
+    <h2>2. Optional Cloud Account (Google Sign-In)</h2>
+    <p>If you choose to sign in with Google, the following data is stored on our cloud backend (Convex) hosted in the <strong>European Union (eu-west-1, Ireland)</strong> in compliance with GDPR:</p>
     <ul>
-      <li><strong>Location (GPS) — optional:</strong> used exclusively on-device to show your position on the map and sort nearby cards by distance. Your location is never transmitted to any server.</li>
-      <li><strong>Camera — optional:</strong> used exclusively on-device for the card scanner (offline Google ML Kit OCR). No camera frames are ever uploaded.</li>
-      <li><strong>Internet access:</strong> used solely to load map tiles (OpenFreeMap), card artwork, and public daily stock status snapshots.</li>
+      <li><strong>Account identity:</strong> technical Google user ID, email address, profile avatar, display nickname, and unique friend code (<code>MHQ-XXXX</code>).</li>
+      <li><strong>Optional swap profile (off by default):</strong> country, city, and visibility in the Swaps tab (explicit opt-in via <em>"Open to swaps"</em>). Manhole Cards are free community collectibles; no commercial sales take place in the app.</li>
+      <li><strong>Synced collection &amp; trips:</strong> card statuses (collected, wishlist, duplicates), acquisition dates, personal notes, and planned trips.</li>
+      <li><strong>Community interactions:</strong> friendships, swap offers, swap chat messages, safety blocks/reports, and crowdsourced stock availability reports (status, optional note, confirmations).</li>
+      <li><strong>Push notifications (optional):</strong> technical Expo Push token, preferred language, and wishlist card IDs to deliver requested alerts.</li>
     </ul>
 
-    <h2>3. Advertising & Analytics</h2>
-    <p>MHQuest contains zero ads and zero third-party analytics or tracking SDKs.</p>
+    <h2>3. Device Permissions</h2>
+    <ul>
+      <li><strong>Location (GPS) — foreground and background (optional):</strong> processed exclusively <strong>on-device</strong> to display your position on the map, sort nearby cards, and run the <em>offline Proximity Radar</em> (alerting you when a wanted card is nearby in Japan). <strong>Your GPS coordinates are never transmitted to or stored on our servers.</strong></li>
+      <li><strong>Camera — optional:</strong> used exclusively on-device for the card scanner (offline Google ML Kit OCR) or personal photos. No camera frames are ever uploaded.</li>
+      <li><strong>Notifications — optional:</strong> proximity alerts, wishlist stock changes, and new card releases.</li>
+      <li><strong>Internet access:</strong> map tiles (OpenFreeMap), public card artwork, catalog updates, and optional cloud sync.</li>
+    </ul>
 
-    <h2>4. In-App Tips</h2>
-    <p>Optional tips ("Support MHQuest") are processed exclusively by Google Play Billing. MHQuest never receives your payment details.</p>
+    <h2>4. Ads, Tracking &amp; Service Providers</h2>
+    <p>MHQuest contains zero ads, zero ad trackers, and zero behavioral analytics SDKs. Only strictly necessary technical providers are used: <strong>Google Sign-In</strong> (optional authentication), <strong>Convex</strong> (database hosted in Ireland, EU), <strong>Expo Push / Firebase Cloud Messaging</strong> (push delivery), and <strong>OpenFreeMap</strong> (map tiles).</p>
 
-    <h2>5. Data Deletion</h2>
-    <p>Uninstalling the app or clearing app storage in Android settings permanently deletes all local data.</p>
+    <h2>5. Data Retention, GDPR Rights &amp; Account Deletion</h2>
+    <p>Under GDPR, you have the right to access, rectify, export (built-in JSON export in Settings), and erase your personal data.</p>
+    <ul>
+      <li><strong>In-app account deletion:</strong> go to <em>Settings → Delete cloud account</em>. This immediately and permanently deletes your profile, synced collection, cloud trips, friendships, swap offers, and chat messages. Factual stock reports are anonymized.</li>
+      <li><strong>Local data:</strong> uninstalling the app or clearing app storage in Android settings permanently deletes all local data.</li>
+      <li><strong>Contact:</strong> for any privacy request, email <a href="mailto:mhquest.app@gmail.com">mhquest.app@gmail.com</a>.</li>
+    </ul>
 
     <h2>6. Disclaimer</h2>
     <p>MHQuest is an independent fan-made companion app and is not affiliated with GKP (Gesuido Koho Platform), Japanese municipalities, or The Pokémon Company.</p>
