@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.manholequest.app",
+      "sha256_cert_fingerprints": [
+        "D5:0A:3A:CB:72:C6:AF:29:28:26:1B:8B:C5:1A:D0:92:00:91:1F:A8:91:71:DF:C0:15:6E:1D:96:BF:98:22:44",
+        "FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C"
+      ]
+    }
+  }
+]
