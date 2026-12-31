@@ -93,6 +93,31 @@
       text-decoration: none;
       cursor: pointer;
     }
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ios-note {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
     .copy-btn {
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.08);
@@ -122,17 +147,30 @@
     </div>
 
     <a class="btn" id="openAppBtn" href="manholequest://">Ouvrir dans Manhole Quest</a>
-    <div class="hint" id="hint">Si l’application ne s’ouvre pas automatiquement, touche le bouton ci-dessus.</div>
+    <a class="btn-secondary" id="playStoreBtn" href="https://play.google.com/store/apps/details?id=com.manholequest.app" rel="noopener noreferrer">Télécharger sur Google Play</a>
+    <div class="ios-note" id="iosNote">Manhole Quest est actuellement disponible uniquement sur Android. Garde ce lien ou copie le code ami pour plus tard !</div>
+    <div class="hint" id="hint">Pas encore l’application ? Installe-la depuis Google Play puis reviens sur ce lien (ou colle le code ami ci-dessus).</div>
   </main>
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const rawCode = (params.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
-    const rawInvite = (params.get('invite') || '').trim().replace(/[^a-zA-Z0-9]/g, '');
+    const rawCode = (params.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32);
+    const rawInvite = (params.get('invite') || '').trim().replace(/[^a-zA-Z0-9]/g, '').slice(0, 32);
     const openBtn = document.getElementById('openAppBtn');
+    const playBtn = document.getElementById('playStoreBtn');
+    const iosNote = document.getElementById('iosNote');
+    const hintEl = document.getElementById('hint');
     const codeWrap = document.getElementById('codeWrap');
     const codeEl = document.getElementById('friendCode');
     const copyBtn = document.getElementById('copyBtn');
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (isIos) {
+      openBtn.style.display = 'none';
+      playBtn.style.display = 'none';
+      iosNote.style.display = 'block';
+      hintEl.textContent = 'Tu peux déjà copier le code ami ci-dessus.';
+    }
 
     if (rawCode) {
       let deepLink = 'manholequest://add-friend?code=' + encodeURIComponent(rawCode);
@@ -148,9 +186,11 @@
           setTimeout(() => (copyBtn.textContent = 'Copier'), 1800);
         });
       });
-      setTimeout(() => {
-        window.location.href = deepLink;
-      }, 150);
+      if (!isIos) {
+        setTimeout(() => {
+          window.location.href = deepLink;
+        }, 150);
+      }
     }
   </script>
 </body>
