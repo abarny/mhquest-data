@@ -128,13 +128,17 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const rawCode = (params.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    const rawInvite = (params.get('invite') || '').trim().replace(/[^a-zA-Z0-9]/g, '');
     const openBtn = document.getElementById('openAppBtn');
     const codeWrap = document.getElementById('codeWrap');
     const codeEl = document.getElementById('friendCode');
     const copyBtn = document.getElementById('copyBtn');
 
     if (rawCode) {
-      const deepLink = 'manholequest://add-friend?code=' + encodeURIComponent(rawCode);
+      let deepLink = 'manholequest://add-friend?code=' + encodeURIComponent(rawCode);
+      if (rawInvite) {
+        deepLink += '&invite=' + encodeURIComponent(rawInvite);
+      }
       openBtn.href = deepLink;
       codeEl.textContent = rawCode;
       codeWrap.style.display = 'flex';
